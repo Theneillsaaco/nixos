@@ -2,7 +2,7 @@
   programs.git = {
     enable = true;
 
-    ignores = [ ".direnv/" ".idea/" ];
+    ignores = [ ".direnv/" ".idea/" "result" "result-*" "node_modules/" "*.swp" ];
 
     settings = {
       user = {
@@ -22,12 +22,26 @@
       rebase = {
         autosquash = true;
         autostash = true;
+        updateRefs = true;
       };
 
       merge.conflictstyle = "zdiff3";
-      diff.algorithm = "histogram";
       commit.verbose = true;
       help.autocorrect = "prompt";
+
+      diff = {
+        algorithm = "histogram";
+        colorMoved = "plain";
+        mnemonicPrefix = true;
+      };
+
+      rerere = {
+        enabled = true;
+        autoupdate = true;
+      };
+
+      fetch.prune = true;
+      branch.sort = "committerdate";
     };
   };
 }

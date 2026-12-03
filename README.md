@@ -63,15 +63,16 @@ Rebuild/boot commands are host-aware: the `rebuild`/`boot`/`upgrade` shell alias
 │           ├── old/             # Retired/experimental configs kept for reference (not auto-imported)
 │           └── ...
 ├── modules/
-│   ├── system/                 # Boot, networking, locale, swap, wifi, nix settings, btrfs
+│   ├── system/                 # Boot, networking, TCP, locale, swap, wifi, nix settings, btrfs, hardening, logs, docs
 │   ├── desktop/                 # Hyprland, Plasma 6, Plasma Login Manager
 │   ├── hardware/                # amd.nix / intel.nix per-platform driver & power tuning
-│   ├── services/                # audio, bluetooth, printing, ssh, keyring, warp
+│   ├── services/                # audio, bluetooth, printing, ssh, keyring, warp, earlyoom
 │   ├── programs/                # java, postgres, steam, gaming, devtools, nh, nix-ld
 │   ├── users/                   # User account definitions
 │   ├── optional/                # Opt-in modules explicitly imported by a host (e.g. tpm-unlock.nix)
 │   └── deprecated/               # Modules kept for later reactivation, not auto-imported
 ├── packages/                    # base.nix, fonts.nix — systemPackages assembled via importDir
+├── .github/workflows/check.yml  # CI: `nix flake check` (statix, deadnix, evaluates both hosts)
 ├── LICENSE
 └── README.md
 ```
@@ -101,12 +102,15 @@ Rebuild/boot commands are host-aware: the `rebuild`/`boot`/`upgrade` shell alias
 - **Audio**: PipeWire with PulseAudio and JACK compatibility
 - **Bluetooth**: Full stack with GUI management (Blueman)
 - **Printing**: CUPS
+- **Memory pressure**: zram (zstd) + `earlyoom`, which kills the heaviest process before the machine freezes and shows a notification
+- **Hardening & tuning**: conservative sysctl/kernel-module blacklist (`hardening.nix`), BBR + fq (`tcp.nix`), capped journald (`logs.nix`), NixOS manual disabled to speed up rebuilds (`documentation.nix`), flake commit stored in each generation (`nixos-version --configuration-revision`)
 - **Networking**: NetworkManager, resolved with DNSSEC + fallback DNS
 - **VPN**: Cloudflare Warp with helper `warp-on`/`warp-off` scripts
 - **Flatpak & AppImage**: Universal Linux package support
 
 ### User Environment (Home Manager)
 - **Shell**: Zsh with plugins, Starship, direnv, host-aware `rebuild`/`boot`/`upgrade` aliases
+- **CLI**: atuin (local shell history on Ctrl-R), zoxide (`cd` that learns), eza, fzf + fd, ripgrep
 - **Git, Kitty, Foot, XDG defaults** pre-configured per-program under `home/isaac/config/`
 - **Caelestia CLI & theming** configured declaratively (appearance, bar, notifications, idle behavior)
 
@@ -169,6 +173,13 @@ rebuild   # nh os switch /etc/nixos#<current-host>
 boot      # nh os boot /etc/nixos#<current-host>
 upgrade   # update && rebuild
 ```
+
+### Validation
+```bash
+check     # nix flake check /etc/nixos  (statix + deadnix + evaluates hp and lenovo)
+lint      # statix + deadnix on their own
+```
+The same `nix flake check` runs on GitHub Actions (`.github/workflows/check.yml`) on every push/PR that touches `*.nix` or `flake.lock`.
 
 ### Garbage Collection
 ```bash

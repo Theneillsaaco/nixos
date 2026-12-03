@@ -1,4 +1,4 @@
-{ pkgs, inputs, username, myLib, lib, stateVersion ? "25.11", ... }: {
+{ pkgs, inputs, username, myLib, stateVersion ? "25.11", ... }: {
   home = {
     inherit username;
     homeDirectory = "/home/${username}";

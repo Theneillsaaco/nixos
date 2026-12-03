@@ -27,6 +27,8 @@
 
       fallback = true;
       connect-timeout = 10;
+
+      accept-flake-config = false;
       log-lines = 25;
 
       # GC when no space in disc
@@ -41,12 +43,14 @@
         "https://cache.nixos.org/"
         "https://theneillsaaco-nix.cachix.org"
         "https://cache.lantian.pub/lantian"
+        "https://hyprland.cachix.org"
       ];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "theneillsaaco-nix.cachix.org-1:l6861n9yzzvrcRmsa8xJuF2abe8R+7j++fz3j1C1/I4="
         "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ="
+        "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       ];
       
       trusted-users = [ "root" "@wheel" ];

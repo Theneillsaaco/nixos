@@ -37,7 +37,10 @@
     lanzaboote = {
       enable = true;
       pkiBundle = "/var/lib/sbctl";
+      configurationLimit = 10;
     };
+
+    tmp.cleanOnBoot = true;
   };
 
   boot.plymouth = {

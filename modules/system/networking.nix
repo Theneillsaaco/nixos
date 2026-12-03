@@ -25,6 +25,8 @@
           "149.112.112.112#dns.quad9.net"
           "8.8.4.4#dns.google"
         ];
+
+        LLMNR = "false";
         
         DNSSEC = "allow-downgrade";
         DNSOverTLS = "opportunistic";

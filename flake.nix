@@ -127,7 +127,9 @@
       '';
 
       deadnix = pkgs.runCommand "deadnix-check" { nativeBuildInputs = [ pkgs.deadnix ]; } ''
-        deadnix --fail ${./.}
+        deadnix --fail ${./.} --exclude \
+          ${./.}/hosts/laptop/hp/hardware-configuration.nix \
+          ${./.}/hosts/laptop/lenovo/hardware-configuration.nix
         touch $out
       '';
     };

@@ -31,7 +31,6 @@ hl.on("hyprland.start", function()
 end)
 
 hl.on("hyprland.shutdown", function()
-  hl.exec_cmd("rm -f ~/.cache/cliphist/db")
   hl.exec_cmd("pkill -9 caelestia")
   hl.exec_cmd("pkill -9 quickshell")
 end)

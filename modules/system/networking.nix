@@ -1,6 +1,6 @@
 { hostName, ... }: {
   networking = {
-    hostName = hostName;
+    inherit hostName;
     networkmanager = {
       enable = true;
       dns = "systemd-resolved";

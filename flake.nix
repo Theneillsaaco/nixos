@@ -49,7 +49,7 @@
     };
 
     kyuto = {
-      url = "github:Theneillsaaco/kyuto/Dotnet-11";
+      url = "github:Theneillsaaco/kyuto";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

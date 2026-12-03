@@ -622,16 +622,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1795798649,
-        "narHash": "sha256-tsB1Wu4Lg6Zs3XWZIShLCj63EMV6yXBmai0TogX8cnY=",
+        "lastModified": 1796311218,
+        "narHash": "sha256-HpV4GHVOhhLxTu7Jz07KSS3Hr2U+hBhJvkPRzdQ+2G4=",
         "owner": "Theneillsaaco",
         "repo": "kyuto",
-        "rev": "1d3118e6385acf3964ca71e4a98cbea27148c374",
+        "rev": "3e54e8747d8379ac1962c8738f2a66c9582ccd72",
         "type": "github"
       },
       "original": {
         "owner": "Theneillsaaco",
-        "ref": "Dotnet-11",
         "repo": "kyuto",
         "type": "github"
       }

@@ -22,6 +22,7 @@
   # Home packages
   home.packages = with pkgs; [
     # Wayland utils
+    cliphist
     wl-clipboard
     wlr-randr
     wayland-utils

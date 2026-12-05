@@ -1,6 +1,6 @@
 return {
     -- Apps
-    terminal = "uwsm app -- footclient",
+    terminal = "uwsm app -- zinc",
     browser = "uwsm app -- zen-beta",
     editor = "uwsm app -- zeditor",
     fileExplorer = "uwsm app -- dolphin",

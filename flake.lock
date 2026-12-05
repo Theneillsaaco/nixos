@@ -976,7 +976,8 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "nur-xddxdd": "nur-xddxdd",
-        "zen-browser": "zen-browser"
+        "zen-browser": "zen-browser",
+        "zinc": "zinc"
       }
     },
     "rust-overlay": {
@@ -1109,6 +1110,26 @@
       "original": {
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
+        "type": "github"
+      }
+    },
+    "zinc": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796284560,
+        "narHash": "sha256-lNRv6puDigp0Qv7g7vCOnNOX1Z0WZsC+NUdQ2psmcOY=",
+        "owner": "Mvkweb",
+        "repo": "zinc",
+        "rev": "4aacc9a96d00704615e8a32ca3dc2cbf78e4bc54",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mvkweb",
+        "repo": "zinc",
         "type": "github"
       }
     }

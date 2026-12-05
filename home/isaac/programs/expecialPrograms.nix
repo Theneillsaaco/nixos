@@ -10,5 +10,6 @@
     inputs.ktabletop.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.app-manager.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.zinc.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

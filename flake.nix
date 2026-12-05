@@ -67,6 +67,11 @@
       url = "github:komaruworld/mocktail";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    zinc = {
+      url = "github:Mvkweb/zinc";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ nixpkgs, home-manager, lanzaboote, nur-xddxdd, ... }: 

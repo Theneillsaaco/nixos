@@ -8,6 +8,7 @@
   programs.home-manager.enable = true;
 
   imports = [
+    inputs.zinc.homeManagerModules.default
     inputs.caelestia-shell.homeManagerModules.default
     inputs.zen-browser.homeModules.default
     inputs.nix-index-database.homeModules.nix-index

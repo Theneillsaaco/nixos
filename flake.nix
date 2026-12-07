@@ -69,7 +69,7 @@
     };
 
     zinc = {
-      url = "github:Mvkweb/zinc";
+      url = "github:Theneillsaaco/zinc";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

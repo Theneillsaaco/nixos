@@ -602,17 +602,16 @@
         "dir": "contrib/nix",
         "lastModified": 1796231747,
         "narHash": "sha256-WYOb6k0cTXR62x5T1bBx1D8strI4CdMfs2z8XqEx64M=",
-        "ref": "nix-fix",
+        "ref": "refs/heads/master",
         "rev": "ffe6ae5f3956967a0808f098650427948aa4c6c5",
         "revCount": 396,
         "type": "git",
-        "url": "https://invent.kde.org/theneillsaaco/ktabletop.git"
+        "url": "https://invent.kde.org/notifyctrl/ktabletop.git"
       },
       "original": {
         "dir": "contrib/nix",
-        "ref": "nix-fix",
         "type": "git",
-        "url": "https://invent.kde.org/theneillsaaco/ktabletop.git"
+        "url": "https://invent.kde.org/notifyctrl/ktabletop.git"
       }
     },
     "kyuto": {

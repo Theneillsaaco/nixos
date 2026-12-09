@@ -9,6 +9,8 @@
     cloc
     foot
 
+    godot-mono
+
     poppler-utils
   ];
 }

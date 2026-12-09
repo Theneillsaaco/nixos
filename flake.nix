@@ -54,7 +54,7 @@
     };
 
     ktabletop = {
-      url = "git+https://invent.kde.org/notifyctrl/ktabletop.git?dir=contrib/nix";
+      url = "git+https://invent.kde.org/theneillsaaco/ktabletop.git?ref=clean-up&dir=contrib/nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

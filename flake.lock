@@ -600,18 +600,19 @@
       },
       "locked": {
         "dir": "contrib/nix",
-        "lastModified": 1796231747,
-        "narHash": "sha256-WYOb6k0cTXR62x5T1bBx1D8strI4CdMfs2z8XqEx64M=",
-        "ref": "refs/heads/master",
-        "rev": "ffe6ae5f3956967a0808f098650427948aa4c6c5",
-        "revCount": 396,
+        "lastModified": 1796677841,
+        "narHash": "sha256-wP6twmlwlJVlJOvob+7gFHQHmVCUt908ifv65rwjmMs=",
+        "ref": "clean-up",
+        "rev": "1b43576f961ca3b070a5151bf5febe196f1d4e1b",
+        "revCount": 397,
         "type": "git",
-        "url": "https://invent.kde.org/notifyctrl/ktabletop.git"
+        "url": "https://invent.kde.org/theneillsaaco/ktabletop.git"
       },
       "original": {
         "dir": "contrib/nix",
+        "ref": "clean-up",
         "type": "git",
-        "url": "https://invent.kde.org/notifyctrl/ktabletop.git"
+        "url": "https://invent.kde.org/theneillsaaco/ktabletop.git"
       }
     },
     "kyuto": {
@@ -687,11 +688,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795945018,
-        "narHash": "sha256-jchx1p1hnEyrRkZdzrwRQ/AKB3IQU/OZ4gI9mDo5JtM=",
+        "lastModified": 1796467157,
+        "narHash": "sha256-k/+QfzwZxsUGjx+h2IqtSayurCO3aZ6PWLeLvTVPJ2U=",
         "owner": "komaruworld",
         "repo": "mocktail",
-        "rev": "e9e1c55bf75d98d04f314b9ab39c7ee4d27a7938",
+        "rev": "8423a4c43c4cfdce14510408c77b5239ebc49417",
         "type": "github"
       },
       "original": {
@@ -1119,11 +1120,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796667203,
-        "narHash": "sha256-pK8iEHpOuboFfIuGIDUyo+qbDOr+7C05awELtItsF+0=",
+        "lastModified": 1796852550,
+        "narHash": "sha256-t6nvJksJgDO2ybcP0ZItqbnRhE0Fc8lvKmzfzpCrk0I=",
         "owner": "Theneillsaaco",
         "repo": "zinc",
-        "rev": "d92f83179c7a5c642f65a4518454c875bb5cd9ef",
+        "rev": "102e51df5b7e490b60861cfa3594b548142c7ed7",
         "type": "github"
       },
       "original": {

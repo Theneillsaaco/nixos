@@ -88,9 +88,8 @@ in
       zsh-defer source ${init.atuin}
       zsh-defer source ${init.zoxide}
       zsh-defer source ${init.nixShell}
-      zsh-defer source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-      zsh-defer -c '(( $+functions[_zsh_autosuggest_start] )) && _zsh_autosuggest_start'
-      zsh-defer source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+      source ${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+      source ${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
     '';
   };
 

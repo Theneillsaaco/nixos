@@ -9,7 +9,9 @@
     cloc
     foot
 
-    godot-mono
+    (pkgs.godot-mono.override {
+      useDotnetFromEnv = true;
+    })
 
     poppler-utils
   ];

@@ -12,7 +12,6 @@
   nixpkgs.config.allowUnfree = true;
   
   programs.fuse.userAllowOther = true;
-  programs.zsh.enable = true;
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
   programs.gamemode.enable = true;
@@ -20,6 +19,12 @@
   services.flatpak.enable = true;
   security.openssl.oqs-provider.enable = true;
 
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+    promptInit = "";
+  };
+  
   # temporal fix
   nixpkgs.config = {
     problems.handlers = {

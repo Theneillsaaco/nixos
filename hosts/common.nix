@@ -25,12 +25,5 @@
     promptInit = "";
   };
   
-  # temporal fix
-  nixpkgs.config = {
-    problems.handlers = {
-      "gtk+".broken = "warn"; # O "ignore" para silenciarlo por completo
-    };
-  };
-
   environment.variables.NIXOS_OZONE_WL = "1";
 }

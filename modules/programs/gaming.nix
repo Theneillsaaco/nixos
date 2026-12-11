@@ -18,10 +18,6 @@
       ];
     })
   ];
-
-  systemd.settings.Manager = {
-    DefaultLimitNOFILE = 524288;
-  };
   
   security.pam.loginLimits = [{
     domain = "isaac";

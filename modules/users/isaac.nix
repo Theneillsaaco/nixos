@@ -2,7 +2,7 @@
   users.users.isaac = {
     isNormalUser = true;
     description = "Isaac";
-    extraGroups = [ "networkmanager" "wheel" "dialout" "uucp" "tty" "docker" ];
+    extraGroups = [ "networkmanager" "wheel" "dialout" "uucp" "tty" ];
     shell = pkgs.zsh;
   };
 }

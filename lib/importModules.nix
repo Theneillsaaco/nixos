@@ -2,7 +2,7 @@
   
   # Non-recursive by design: builtins.readDir only lists the immediate
   # entries of `dir`, and `t == "regular"` filters out subdirectories
-  # entirely. So modules/deprecated/ and home/isaac/programs/old/ are never
+  # entirely. So modules/deprecated/ and home/isaac/config/old/ are never
   # picked up unless importDir is called directly on those paths — which it
   # isn't anywhere in this repo. Confirmed safe; no exclusion logic needed.
   importDir = dir:

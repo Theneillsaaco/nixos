@@ -26,7 +26,6 @@
     lua5_5
 
     qt6.qtbase
-    qt6.wrapQtAppsHook
     qt6.qtdeclarative
   ];
 }

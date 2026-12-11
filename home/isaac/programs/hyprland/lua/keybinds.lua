@@ -106,8 +106,8 @@ create_bind(vars.kbUngroup, hl.dsp.window.move({ out_of_group = true }))
 create_bind(vars.kbGroupLockActive, hl.dsp.group.lock())
 
 -- Acciones de Ventana
-create_bind(vars.kbWindowDecreaseWidth, hl.dsp.layout("splitratio -0.1"), repeating)
-create_bind(vars.kbWindowIncreaseWidth, hl.dsp.layout("splitratio +0.1"), repeating)
+create_bind(vars.kbWindowDecreaseWidth, fn.resize_active_window(-10, 0), repeating)
+create_bind(vars.kbWindowIncreaseWidth, fn.resize_active_window(10, 0), repeating)
 create_bind(vars.kbMoveWindow, hl.dsp.window.drag(), mouse)
 create_bind(vars.kbResizeWindow, hl.dsp.window.resize(), mouse)
 create_bind(vars.kbPinWindow, hl.dsp.window.pin())

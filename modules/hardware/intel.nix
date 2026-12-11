@@ -3,7 +3,6 @@
 
   boot.kernelParams = [
     "i915.enable_fbc=1"
-    "i915.enable_psr=1"
     "i915.enable_fastboot=1"
   ];
 
@@ -22,7 +21,7 @@
       intel-media-driver
       libva-vdpau-driver
       libvdpau-va-gl
-      intel-compute-runtime
+      intel-compute-runtime-legacy1
     ];
   };
 

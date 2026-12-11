@@ -36,6 +36,7 @@
     playerctl
     ffmpeg
     easyeffects
+    pwvucontrol
     vlc
     
     # system
@@ -44,6 +45,7 @@
     psmisc # killall, pstree
     iw
     bubblewrap
+    ydotool
 
     # nix
     nix-index

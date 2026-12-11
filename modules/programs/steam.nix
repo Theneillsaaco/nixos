@@ -11,8 +11,6 @@
     ];
   };
 
-  security.chromiumSuidSandbox.enable = true;
-
   boot.kernel.sysctl."vm.max_map_count" = 2147483642;
 
   boot.kernelModules = [ "ntsync" ];

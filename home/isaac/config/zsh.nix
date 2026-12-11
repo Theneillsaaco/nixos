@@ -53,7 +53,7 @@ in
 
       rebuild = "nh os switch /etc/nixos#${hostName}";
       boot = "nh os boot /etc/nixos#${hostName}";
-      update = "sudo nix flake update --flake /etc/nixos";
+      update = "nix flake update --flake /etc/nixos";
       upgrade = "update && rebuild";
       gc = "nh clean all";
     };

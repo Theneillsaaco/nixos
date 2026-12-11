@@ -38,12 +38,10 @@
     fwupd.enable = true;
 
     logind.settings.Login = {
-      HandleLidSwitch = "suspend-then-hibernate";
+      HandleLidSwitch = "hibernate";
       HandleLidSwitchExternalPower = "lock";
     };
   };
-
-  systemd.sleep.settings.Sleep.HibernateDelaySec = "45min";
   
   # Dont touch this
   system.stateVersion = "26.05";

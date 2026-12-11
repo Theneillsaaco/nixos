@@ -102,8 +102,8 @@ return {
     kbEmoji = "SUPER + Period",
 
     -- Zoom
-    kbZoomOut = "SUPER + minus",
-    kbZoomIn = "SUPER + equal",
+    kbZoomOut = "SUPER + ALT + minus",
+    kbZoomIn = "SUPER + ALT + equal",
 
     -- Audio volume defaults
     volumeMax = 150,

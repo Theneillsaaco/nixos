@@ -1,7 +1,5 @@
 { myLib, ... }:{
-  imports = [
-    ../modules/services/openssl/oqs-provider.nix
-  ]
+  imports = [ ]
   ++ myLib.importDir ../modules/system
   ++ myLib.importDir ../modules/programs
   ++ myLib.importDir ../modules/services

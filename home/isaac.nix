@@ -31,6 +31,7 @@
     # Hyprland utils
     hyprshot
     hyprpicker
+    hyprpolkitagent
 
     # Misc
     dconf

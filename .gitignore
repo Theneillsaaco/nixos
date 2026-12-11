@@ -1,2 +1,5 @@
 .idea
 .idea/*
+result
+result-*
+.direnv

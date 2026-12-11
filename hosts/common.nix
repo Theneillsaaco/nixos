@@ -15,7 +15,6 @@
   programs.gamemode.enable = true;
 
   services.flatpak.enable = true;
-  security.openssl.oqs-provider.enable = true;
 
   programs.zsh = {
     enable = true;

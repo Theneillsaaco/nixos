@@ -22,12 +22,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     
-    nur-xddxdd = {
-      url = "github:xddxdd/nur-packages";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.nix-cachyos-kernel.follows = "nix-cachyos-kernel";
-      inputs.nix-index-database.follows = "nix-index-database";
-    };
+    # nur-xddxdd = {
+    #   url = "github:xddxdd/nur-packages";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    #   inputs.nix-cachyos-kernel.follows = "nix-cachyos-kernel";
+    #   inputs.nix-index-database.follows = "nix-index-database";
+    # };
     
     # Shells
     caelestia-shell = {
@@ -73,7 +73,7 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, lanzaboote, nur-xddxdd, ... }: 
+  outputs = inputs@{ nixpkgs, home-manager, lanzaboote, /* nur-xddxdd, */ ... }: 
   let
     system = "x86_64-linux";
     username = "isaac";
@@ -104,7 +104,7 @@
           lanzaboote.nixosModules.lanzaboote
           home-manager.nixosModules.home-manager
           homeManagerBaseModule
-          { nixpkgs.overlays = [ nur-xddxdd.overlays.default ]; }
+          # { nixpkgs.overlays = [ nur-xddxdd.overlays.default ]; }
         ];
       };
   in {

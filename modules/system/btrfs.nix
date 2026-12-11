@@ -35,5 +35,5 @@
     lib.mkAfter  [ "compress=zstd" "noatime" ];
 
   fileSystems."/home" .options = 
-    lib.mkAfter [ "compress=zstd" "noatime" ];
+    lib.mkAfter [ "compress=zstd" "noatime" "nosuid" "nodev" ];
 }

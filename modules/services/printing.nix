@@ -1,5 +1,6 @@
 {
-  services.printing.enable = true;
+  # active when need it
+  services.printing.enable = false;
 
   # services.avahi = {
   #   enable = true;

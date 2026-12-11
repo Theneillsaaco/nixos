@@ -11,6 +11,8 @@
       enable = true;
       allowedTCPPorts = [ 4321 54321 ];
     };
+
+    modemmanager.enable = false;
   };
 
   services = {

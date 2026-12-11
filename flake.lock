@@ -1014,15 +1014,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1796853323,
+        "lastModified": 1797019606,
         "narHash": "sha256-v8vUlRMYFe5nzQUBIMpHNPW0o03met5o9aWWu/LK8tU=",
-        "owner": "Theneillsaaco",
+        "owner": "Mvkweb",
         "repo": "zinc",
-        "rev": "3670b84d07694290aa22f36975daacd897546e5d",
+        "rev": "c17fde496a7db11258b0c52df8f341105b3c158e",
         "type": "github"
       },
       "original": {
-        "owner": "Theneillsaaco",
+        "owner": "Mvkweb",
         "repo": "zinc",
         "type": "github"
       }

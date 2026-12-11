@@ -3,7 +3,7 @@
     enable = true;
 
     settings = {
-      scan_timeout = 3000;
+      scan_timeout = 1000;
       add_newline = false;
     
       format = ''

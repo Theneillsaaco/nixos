@@ -4,7 +4,7 @@ return {
     browser = "uwsm app -- zen-beta",
     editor = "uwsm app -- zeditor",
     fileExplorer = "uwsm app -- dolphin",
-    audioSettings = "uwsm app -- pavucontrol",
+    audioSettings = "uwsm app -- pwvucontrol",
     youtube = "uwsm app -- kyuto",
 
     ---- Keybindings ----

@@ -6,8 +6,6 @@
   systemd.user.services.google-drive-ocamlfuse = {
     Unit = {
       Description = "Google Drive OCaml Fuse";
-      After = [ "network-online.target" ];
-      Wants = [ "network-online.target" ];
     };
 
     Service = {

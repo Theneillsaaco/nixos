@@ -40,7 +40,7 @@
 
         apps = {
           terminal = [ "foot" ];
-          audio = [ "pavucontrol" ];
+          audio = [ "pwvucontrol" ];
           explorer = [ "dolphin" ];
         };
 

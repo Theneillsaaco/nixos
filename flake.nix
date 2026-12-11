@@ -95,7 +95,6 @@
     
     mkHost = { hostName, hostPath, stateVersion, arch ? system }:
       nixpkgs.lib.nixosSystem {
-        system = arch;
         specialArgs = {
           inherit inputs username myLib stateVersion hostName;
         };
@@ -104,7 +103,14 @@
           lanzaboote.nixosModules.lanzaboote
           home-manager.nixosModules.home-manager
           homeManagerBaseModule
-          # { nixpkgs.overlays = [ nur-xddxdd.overlays.default ]; }
+          {
+            nixpkgs = {
+              hostPlatform = arch;
+              # { overlays = [ nur-xddxdd.overlays.default ]; }
+            };
+
+            system.stateVersion = stateVersion;
+          }
         ];
       };
   in {
@@ -112,6 +118,8 @@
     nixosConfigurations.hp = mkHost {
       hostName = "hp";
       hostPath = ./hosts/laptop/hp/configuration.nix;
+
+      # dont touch
       stateVersion = "25.11";
     };
 
@@ -119,6 +127,8 @@
     nixosConfigurations.lenovo = mkHost {
       hostName = "lenovo";
       hostPath = ./hosts/laptop/lenovo/configuration.nix;
+
+      # dont touch
       stateVersion = "26.05";
     };
 

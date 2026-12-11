@@ -13,6 +13,7 @@
   programs.appimage.enable = true;
   programs.appimage.binfmt = true;
   programs.gamemode.enable = true;
+  programs.ydotool.enable = true;
 
   services.flatpak.enable = true;
 

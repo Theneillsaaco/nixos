@@ -42,7 +42,6 @@
       HandleLidSwitchExternalPower = "lock";
     };
   };
-  
-  # Dont touch this
-  system.stateVersion = "26.05";
+
+  # system.stateVersion se define en flake.nix (mkHost)
 }

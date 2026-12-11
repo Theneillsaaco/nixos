@@ -13,6 +13,5 @@
       ../../../modules/users/isaac.nix
     ];
 
-  # Dont touch this
-  system.stateVersion = "25.11";
+  # system.stateVersion se define en flake.nix (mkHost)
 }

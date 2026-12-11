@@ -33,8 +33,5 @@
     vulkan-tools
     libva-utils
     clinfo
-    
-    SDL
-    SDL2
   ];
 }

@@ -48,8 +48,17 @@
           lockBeforeSleep = true;
           inhibitWhenAudio = true;
           timeouts = [
-            { timeout = 180; idleAction = "lock"; inhibitWhenAudio = true; respectInhibitors = true; }
-            { timeout = 300; idleAction = "dpms off"; returnAction = "dpms on"; }
+            {
+              timeout = 180;
+              idleAction = "lock";
+              inhibitWhenAudio = true;
+              respectInhibitors = true;
+            }
+            {
+              timeout = 300;
+              idleAction = "dpms off";
+              returnAction = "dpms on";
+            }
           ];
         };
       };
@@ -122,6 +131,10 @@
         enableDangerousActions = false;
       };
 
+      lock = {
+        enableSessionControls = true;
+      };
+
       notifs = {
         expire = true;
         fullscreen = "On";
@@ -164,10 +177,14 @@
         };
       };
 
-      background.desktopClock = {
-        enabled = true;
-        position = "bottom-right";
-        scale = 1.0;
+      background = {
+        wallpaperTransition = "inkSplash";
+
+        desktopClock = {
+          enabled = true;
+          position = "bottom-right";
+          scale = 1.0;
+        };
       };
     };
 

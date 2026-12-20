@@ -131,14 +131,14 @@ create_bind(vars.kbAudioSettings, hl.dsp.exec_cmd(vars.audioSettings))
 create_bind(vars.kbYouTube, hl.dsp.exec_cmd(vars.youtube))
 
 -- Screenshots / Utilidades
-create_bind(vars.kbScreenshot, hl.dsp.exec_cmd("caelestia screenshot"))
-create_bind(vars.kbScreenshotFreeze, hl.dsp.global("caelestia:screenshotFreeze"))
-create_bind(vars.kbScreenshotRegion, hl.dsp.global("caelestia:screenshot"))
-create_bind(vars.kbRecord, hl.dsp.exec_cmd("caelestia record"))
+create_bind(vars.kbScreenshot, hl.dsp.exec_cmd("caelestia screenshot screen -c"))
+create_bind(vars.kbScreenshotFreeze, hl.dsp.exec_cmd("caelestia screenshot region -c"))
+create_bind(vars.kbScreenshotRegion, hl.dsp.exec_cmd("caelestia screenshot region -e"))
+create_bind(vars.kbRecord, hl.dsp.exec_cmd("caelestia record toggle"))
 create_bind(vars.kbColorPicker, hl.dsp.exec_cmd("hyprpicker -a"))
-create_bind(vars.kbClipboard, hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard"))
-create_bind(vars.kbEmoji, hl.dsp.exec_cmd("pkill fuzzel || caelestia emoji -p"))
-create_bind(vars.kbClipboardDel, hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard -d"))
+create_bind(vars.kbClipboard, hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard pick"))
+create_bind(vars.kbEmoji, hl.dsp.exec_cmd("pkill fuzzel || caelestia emoji pick"))
+create_bind(vars.kbClipboardDel, hl.dsp.exec_cmd("pkill fuzzel || caelestia clipboard delete"))
 create_bind(
   vars.kbClipboardPasteLatest,
   hl.dsp.exec_cmd('sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"'),
@@ -186,6 +186,6 @@ create_bind(
 -- Recargar Shell y Hyprland
 create_bind(
     "CTRL + SUPER + R",
-    hl.dsp.exec_cmd("bash -c 'hyprctl reload; caelestia shell --kill; sleep .1; caelestia shell -d'"),
+    hl.dsp.exec_cmd("bash -c 'hyprctl reload; caelestia shell restart -d'"),
     release
 )

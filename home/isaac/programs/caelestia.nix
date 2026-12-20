@@ -1,10 +1,7 @@
 {
   programs.caelestia = {
     enable = true;
-    cli = {
-      enable = true;
-      settings.theme.enableGtk = true;
-    };
+    cli.enable = true;
 
     settings = {
       appearance = {
@@ -149,15 +146,10 @@
 
       osd.hideDelay = 2000;
 
-      paths = {
-        wallpaperDir = "~/Pictures/Wallpapers";
-      };
-
       services = {
         weatherUnits = "Celsius";
         sensorUnits = "Celsius";
         clockFormat = "TwentyFourHour";
-        smartScheme = true;
         playerAliases = [{ from = "com.github.th-ch.youtube-music"; to = "YT Music"; }];
         gpuType = "Auto";
         dataUnits = "Decimal";

@@ -30,9 +30,20 @@
     # };
     
     # Shells
+    caelestia-cli = {
+      url = "github:caelestia-dots/cli";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        caelestia-shell.follows = "";
+      };
+    };
+
     caelestia-shell = {
       url = "github:caelestia-dots/shell";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        caelestia-cli.follows = "caelestia-cli";
+      };
     };
     
     hyprland = {

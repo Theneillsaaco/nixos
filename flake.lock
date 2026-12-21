@@ -114,11 +114,11 @@
         "quickshell": "quickshell"
       },
       "locked": {
-        "lastModified": 1797800452,
-        "narHash": "sha256-ZNFz6g5tgvgPsq1dwtAkcYWzTZ3eX4NMkV4F0wjGJXg=",
+        "lastModified": 1797841113,
+        "narHash": "sha256-3cd2iwW+q7MhWw23z3i9jjJgMGbFZdXlrah2OQncrfY=",
         "owner": "caelestia-dots",
         "repo": "shell",
-        "rev": "9e9bc9b93eb67a560aa5f685d29acc8e6d1beedc",
+        "rev": "392906cbcc7a6c8397f81af1140fb23020f964d7",
         "type": "github"
       },
       "original": {
@@ -642,11 +642,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797248680,
-        "narHash": "sha256-VkUmaaCuASYLCamwgnV6vpG+QB7uI3qp8CMC4yCTalg=",
+        "lastModified": 1797823036,
+        "narHash": "sha256-f/v2+IqXkSH99uiLF9GutHa19Kdcto9f4sRKENGI5PI=",
         "owner": "Theneillsaaco",
         "repo": "kyuto",
-        "rev": "fbccce0da0d7720b907bb2fc1f4b80934c0c8903",
+        "rev": "59b25062dcb036fb380ac2bbb0357aeeb3890e9c",
         "type": "github"
       },
       "original": {

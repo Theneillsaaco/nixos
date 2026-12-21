@@ -642,11 +642,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797823036,
-        "narHash": "sha256-f/v2+IqXkSH99uiLF9GutHa19Kdcto9f4sRKENGI5PI=",
+        "lastModified": 1797870890,
+        "narHash": "sha256-r2lD00WeRI8wm8WtsK7/ug/yceUxqKKi1IhV1KV+Kew=",
         "owner": "Theneillsaaco",
         "repo": "kyuto",
-        "rev": "59b25062dcb036fb380ac2bbb0357aeeb3890e9c",
+        "rev": "3ec482a352e3a98db341f001eee8237e3ce4a5fc",
         "type": "github"
       },
       "original": {

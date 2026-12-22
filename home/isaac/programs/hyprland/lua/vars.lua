@@ -108,4 +108,7 @@ return {
     -- Audio volume defaults
     volumeMax = 150,
     volumeStep = 2,
+
+    -- SUPER+S cierra cualquier workspace especial abierto
+    specialWsCloseAny = true,
 }

@@ -13,6 +13,7 @@
     # office
     onlyoffice-desktopeditors
     zoom-us
+    todoist-electron
     
     google-chrome
     ladybird

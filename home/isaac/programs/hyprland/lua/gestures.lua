@@ -1,3 +1,5 @@
+local fn = require("utils.functions")
+
 hl.config({
     gestures = {
         workspace_swipe_distance = 700,
@@ -13,5 +15,5 @@ hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 hl.gesture({ fingers = 4, direction = "up", action = "special", workspace_name = "special" })
 hl.gesture({
     fingers = 4, direction = "down",
-    action = function() hl.dispatch(hl.dsp.workspace.toggle_special("special")) end,
+    action = fn.toggle("specialws"),
 })

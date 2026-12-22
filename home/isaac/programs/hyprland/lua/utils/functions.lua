@@ -5,29 +5,35 @@
 local function wsaction(action, range, i)
     return function()
         local activews = hl.get_active_workspace()
-        if activews then
-            local id = activews.id
-            local s  = (i - 1) * 10 + (id % 10)
-            local t  = math.floor((id - 1) / 10) * 10 + i
-            local z  = (range == "group") and s or t
+        if not activews then return end
 
-            if action == "move" then
-                return hl.dispatch(hl.dsp.window.move({ workspace = z }))
-            elseif action == "move_silent" then
-                return hl.dispatch(hl.dsp.window.move({ workspace = z, follow = false }))
-            else
-                return hl.dispatch(hl.dsp.focus({ workspace = z }))
-            end
+        local id = activews.id
+        if type(id) ~= "number" or id < 1 then
+            -- Named workspaces have no numbered group, fall back to the first one.
+            id = 1
+        end
+
+        local slot  = (id - 1) % 10 + 1
+        local z     = range == "group" and ((i - 1) * 10 + slot) or (math.floor((id - 1) / 10) * 10 + i)
+
+        if action == "move" then
+            return hl.dispatch(hl.dsp.window.move({ workspace = z }))
+        elseif action == "move_silent" then
+            return hl.dispatch(hl.dsp.window.move({ workspace = z, follow = false }))
+        else
+            return hl.dispatch(hl.dsp.focus({ workspace = z }))
         end
     end
 end
 
-local function resize_by_screen(x, y)
-    local screen = hl.get_active_monitor()
-    if screen and type(screen.width) == "number" and type(screen.height) == "number" then
+local function resize_by_screen(x, y, screen)
+    screen = screen or hl.get_active_monitor()
+    local size = screen and screen.mode
+
+    if size and type(size.width) == "number" and type(size.height) == "number" then
         if not (x == 0 and y == 0) then
-            local w = (x and x > 0) and math.floor(screen.width * x / 100) or screen.width
-            local h = (y and y > 0) and math.floor(screen.height * y / 100) or screen.height
+            local w = (x and x > 0) and math.floor(size.width * x / 100) or math.floor(size.width)
+            local h = (y and y > 0) and math.floor(size.height * y / 100) or math.floor(size.height)
             return { x = w, y = h, relative = false }
         end
     end
@@ -57,7 +63,7 @@ local function resizer(window, val_fn, x_percent, y_percent, actions)
         -- Target the matched window explicitly. Without window=, resize/set_prop
         -- act on the currently focused window instead, mangling whatever tiled
         -- window happened to be focused when this matched.
-        local sz = resize_by_screen(x_percent, y_percent)
+        local sz = resize_by_screen(x_percent, y_percent, window.monitor)
         if sz then
             sz.window = window
             hl.dispatch(hl.dsp.window.resize(sz))
@@ -66,11 +72,12 @@ local function resizer(window, val_fn, x_percent, y_percent, actions)
 end
 
 local function move_actions(win)
-    local screen = hl.get_active_monitor()
+    local screen = win and win.monitor or hl.get_active_monitor()
+    local size = screen and screen.mode
 
-    if screen and screen.width and screen.height and win and win.size then
-        local monitor_height = screen.height / screen.scale
-        local monitor_width  = screen.width / screen.scale
+    if size and win and win.size then
+        local monitor_height = size.height
+        local monitor_width  = size.width
 
         local scale_factor   = (monitor_height / 4) / win.size.y
 
@@ -97,6 +104,7 @@ end
 local home       = os.getenv("HOME")
 local config_dir = os.getenv("XDG_CONFIG_HOME") or (home .. "/.config")
 local json       = require("utils.json") -- rxi's peak library
+local vars       = require("vars")
 
 -- Default config
 local function default_config()
@@ -258,9 +266,10 @@ local function toggle(special_workspace)
     return function()
         local active_workspace = hl.get_active_special_workspace()
 
-        -- Generic special workspace toggle: close if any is open, or open "special"
+        -- Generic special workspace toggle: close if any is open (if configured), or toggle "special"
         if special_workspace == "specialws" then
-            local target = active_workspace and active_workspace.name:gsub("^special:", "") or "special"
+            local close_any = vars.specialWsCloseAny == nil or vars.specialWsCloseAny
+            local target = close_any and active_workspace and active_workspace.name:gsub("^special:", "") or "special"
             return hl.dispatch(hl.dsp.workspace.toggle_special(target))
         end
 

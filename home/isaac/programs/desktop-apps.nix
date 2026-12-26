@@ -16,7 +16,7 @@
     todoist-electron
     
     google-chrome
-    ladybird
+    #ladybird
 
     qbittorrent
   ];

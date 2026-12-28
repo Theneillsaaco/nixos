@@ -25,6 +25,8 @@
 
     lua5_5
 
+    zig
+    
     qt6.qtbase
     qt6.qtdeclarative
   ];

@@ -1057,11 +1057,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798224012,
-        "narHash": "sha256-gYXvvm+Kua3W5/RbE4eG3MxMAjZnhHEbHwiEpYwiT2c=",
+        "lastModified": 1798319641,
+        "narHash": "sha256-O+w1qIWEo/3V91lwE7RhP2eapf/HfO8DUkA27HvtYiQ=",
         "owner": "Mvkweb",
         "repo": "zinc",
-        "rev": "78bbaaeab80ec88a39ac67da90de746724aebc58",
+        "rev": "93dc0f48c42921ff388a10db498e4df8b5ea8b28",
         "type": "github"
       },
       "original": {

@@ -1,7 +1,15 @@
+{ pkgs, inputs, hostName, ... }:
+let
+  cpu = if hostName == "lenovo" then "znver3" else "skylake";
+  shell = inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.with-cli;
+in
 {
   programs.caelestia = {
     enable = true;
     cli.enable = true;
+    package = shell.override {
+      stdenv = pkgs.stdenvAdapters.withCFlags [ "-march=${cpu}" ] pkgs.clangStdenv;
+    };
 
     settings = {
       appearance = {

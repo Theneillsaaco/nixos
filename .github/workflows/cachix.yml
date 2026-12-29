@@ -26,20 +26,15 @@ jobs:
       matrix:
         host: [hp, lenovo]
     steps:
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
-          sudo docker image prune --all --force
-          df -h /
+      - uses: wimpysworld/nothing-but-nix@v12
+        with:
+          hatchet-protocol: cleave
 
       - uses: actions/checkout@v7
 
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
-          extra_nix_config: |
-            extra-substituters = https://nix-community.cachix.org https://cache.lantian.pub/lantian https://hyprland.cachix.org
-            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
 
       - uses: cachix/cachix-action@v18
         with:
@@ -47,5 +42,11 @@ jobs:
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
 
       - name: Build system
-        run: nix build .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel --print-build-logs
-        
+        env:
+          NIX_CONFIG: |
+            extra-substituters = https://nix-community.cachix.org https://cache.lantian.pub/lantian https://hyprland.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=
+        run: |
+          nix config show substituters
+          nix build .#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel --print-build-logs
+          

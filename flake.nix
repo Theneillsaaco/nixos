@@ -136,7 +136,7 @@
 
     checks.${system} = {
       statix = pkgs.runCommand "statix-check" { nativeBuildInputs = [ pkgs.statix ]; } ''
-        statix check ${./.}
+        statix check --config ${./.}/statix.toml ${./.}
         touch $out
       '';
 

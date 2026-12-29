@@ -1,0 +1,12 @@
+disabled = [
+  "repeated_keys",
+  "empty_list_concat",
+  "manual_inherit",
+  "manual_inherit_from",
+  "useless_parens",
+]
+
+ignore = [
+  ".direnv",
+  "hosts/laptop/*/hardware-configuration.nix",
+]

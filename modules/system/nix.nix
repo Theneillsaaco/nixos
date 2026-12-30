@@ -15,7 +15,8 @@
     registry.nixpkgs.flake = inputs.nixpkgs;
     
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
+      experimental-features = [ "nix-command" "flakes" "cgroups" "pipe-operators" ];
+      use-cgroups = true;
       
       max-jobs = "auto";
       cores = 0;

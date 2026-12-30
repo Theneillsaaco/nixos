@@ -6,11 +6,8 @@
   # picked up unless importDir is called directly on those paths — which it
   # isn't anywhere in this repo. Confirmed safe; no exclusion logic needed.
   importDir = dir:
-    let 
-      entries = builtins.readDir dir;
-      
-      nixFiles = lib.filterAttrs
-        (n: t: t == "regular" && lib.hasSuffix ".nix" n) entries;
-    in
-      map (n: dir + "/${n}") (builtins.attrNames nixFiles);
+    builtins.readDir dir
+    |> lib.filterAttrs (n: t: t == "regular" && lib.hasSuffix ".nix" n)
+    |> builtins.attrNames
+    |> map (n: dir + "/${n}");
 }
